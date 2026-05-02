@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRevise AI | Intelligent EdTech for Programmers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm py-2">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand d-flex align-items-center me-4" href="index.html">
+                <i class="bi bi-robot text-primary me-2 h3 mb-0"></i>
+                <span class="text-dark fw-800 fs-4">SmartRevise</span><span class="text-primary fw-800 fs-4">AI</span>
+            </a>
+
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto align-items-center">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link px-3 dropdown-toggle text-dark fw-600" href="#" role="button"
+                            data-bs-toggle="dropdown">Courses</a>
+                        <ul class="dropdown-menu border-0 shadow-sm">
+                            <li><a class="dropdown-item" href="courses.html?name=C">C</a></li>
+                            <li><a class="dropdown-item" href="courses.html?name=Python">Python</a></li>
+                            <li><a class="dropdown-item" href="courses.html?name=Java">Java</a></li>
+                            <li><a class="dropdown-item" href="courses.html?name=C++">C++</a></li>
+                            <li><a class="dropdown-item" href="courses.html?name=DBMS">DBMS</a></li>
+                            <li><a class="dropdown-item" href="courses.html?name=DSA">DSA</a></li>
+                            <li><a class="dropdown-item" href="courses.html?name=HTML">HTML</a></li>
+                            <li><a class="dropdown-item" href="courses.html?name=JavaScript">JavaScript</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link px-3 dropdown-toggle text-dark fw-600" href="#" role="button"
+                            data-bs-toggle="dropdown" style="color: var(--primary) !important;">Practice</a>
+                        <ul class="dropdown-menu border-0 shadow-sm">
+                            <li><a class="dropdown-item" href="#" onclick="quickStartRevision('Arrays')">Arrays</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="quickStartRevision('HashMap')">HashMap</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="quickStartRevision('LinkedList')">LinkedList</a></li>
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="quickStartRevision('Basic Programming Language Topics')">Basic Programming
+                                    Language Topics</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="quickStartRevision('OOPs')">OOPs</a></li>
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="quickStartRevision('Advanced Language Topics')">Advanced Language
+                                    Topics</a></li>
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="quickStartRevision('Trees & Binary Search Trees')">Trees & Binary Search Trees</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-600 text-dark" href="dashboard.html">
+                            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-600 text-dark" href="planner.html">Planner</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-600 text-dark" href="saved-revisions.html">Saved</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-600 text-dark" href="analytics.html">Analytics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-600 text-dark" href="upload.html">Upload PDF</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link text-dark p-0" id="theme-toggle" title="Toggle Light/Dark Mode">
+                        <i class="bi bi-moon fs-5" id="theme-icon"></i>
+                    </button>
+                    <button class="btn btn-link text-dark p-0 position-relative" title="Notifications">
+                        <i class="bi bi-bell fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger p-1 notification-badge d-none">
+                            <span class="visually-hidden">unread notifications</span>
+                        </span>
+                    </button>
+                    <a class="btn btn-dark rounded-pill px-4 fw-bold ms-lg-2" href="login.html">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container animate-fade-in">
+            <h1>Master Engineering & Coding</h1>
+            <p class="subhead">The ultimate AI-powered platform for students and developers.</p>
+
+            <div class="hero-search-container mb-4">
+                <input type="text" id="heroSearchInput" placeholder="Search our tutorials, e.g. HTML">
+                <button class="hero-search-btn">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+
+            <a href="topic.html" class="hero-link">Not Sure Where To Begin?</a>
+        </div>
+
+        <!-- Wavy Bottom Background -->
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,0 C480,100 960,100 1440,0 L1440,100 L0,100 Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Logo Cloud -->
+    <section class="py-5 bg-white">
+        <div class="container text-center">
+            <p class="text-secondary small text-uppercase fw-800 mb-4 ls-1 opacity-75">Empowering Students From Global
+                Institutions</p>
+            <div class="row align-items-center justify-content-center g-5">
+                <div class="col-4 col-md-2">
+                    <div class="partner-item">
+                        <img src="https://cdn.simpleicons.org/google/1A1A1A" class="client-logo img-fluid" alt="Google">
+                        <span class="partner-name">Google</span>
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="partner-item">
+                        <img src="https://cdn.simpleicons.org/coursera/1A1A1A" class="client-logo img-fluid"
+                            alt="Coursera">
+                        <span class="partner-name">Coursera</span>
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="partner-item">
+                        <img src="https://cdn.simpleicons.org/udemy/1A1A1A" class="client-logo img-fluid" alt="Udemy">
+                        <span class="partner-name">Udemy</span>
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="partner-item">
+                        <img src="https://cdn.simpleicons.org/geeksforgeeks/1A1A1A" class="client-logo img-fluid"
+                            alt="GeeksforGeeks">
+                        <span class="partner-name">GeeksforGeeks</span>
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="partner-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+                            class="client-logo img-fluid" alt="Microsoft" style="max-height: 25px;">
+                        <span class="partner-name">Microsoft</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="section-bright">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">How to <span class="text-primary-gradient">Master it</span></h2>
+                <p class="text-muted lead">Zero to expert in three intelligent steps.</p>
+            </div>
+            <div class="row g-5 justify-content-center">
+                <div class="col-md-4 text-center">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="step-number">1</div>
+                        <h4 class="fw-bold">Drop Your Content</h4>
+                        <p class="text-muted">Enter a complex topic or upload those messy lecture PDFs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="step-number">2</div>
+                        <h4 class="fw-bold">AI Distills Knowledge</h4>
+                        <p class="text-muted">Our engine extracts key concepts and builds your personalized study map.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="step-number">3</div>
+                        <h4 class="fw-bold">Start Practicing</h4>
+                        <p class="text-muted">Review smart notes, solve targeted MCQs, and tackle coding challenges.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 mt-4">
+                <h2 class="fw-bold">Supercharge Your <span class="text-primary-gradient">Coding Path</span></h2>
+                <p class="text-secondary lead">A professional-grade learning ecosystem for modern developers.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-premium p-4 h-100 border-0">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-4 d-inline-block mb-4 text-primary">
+                            <i class="bi bi-lightning-charge h3 mb-0"></i>
+                        </div>
+                        <h4>AI revision Notes</h4>
+                        <p class="text-secondary">Get bulleted summaries, memory hooks, and clear explanations for
+                            complex coding concepts instantly.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-premium p-4 h-100 border-0">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-4 d-inline-block mb-4 text-primary">
+                            <i class="bi bi-puzzle h3 mb-0"></i>
+                        </div>
+                        <h4>Smart MCQs</h4>
+                        <p class="text-secondary">Tailored questions that target your weak areas. Get instant feedback
+                            and detailed explanations for every answer.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-premium p-4 h-100 border-0">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-4 d-inline-block mb-4 text-primary">
+                            <i class="bi bi-code-slash h3 mb-0"></i>
+                        </div>
+                        <h4>Coding Practice</h4>
+                        <p class="text-secondary">Hands-on coding problems generated from the topic. Includes sample
+                            inputs, outputs, and solution logic.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Footer -->
+    <footer style="background-color: var(--dark); padding: 80px 0 40px;">
+        <div class="container text-light">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a class="navbar-brand d-flex align-items-center text-white mb-4" href="index.html">
+                        <i class="bi bi-robot text-primary me-3 h2 mb-0"></i>
+                        <span class="fw-800" style="font-size: 1.5rem;">SmartRevise</span><span
+                            class="text-primary fw-800" style="font-size: 1.5rem;">AI</span>
+                    </a>
+                    <p class="opacity-75 lead">Building the future of AI-driven education. We help developers master
+                        complexity through intelligent, personalized learning experiences.</p>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5 class="text-white fw-bold mb-4">Ecosystem</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="topic.html" class="text-light opacity-75 text-decoration-none">By
+                                Topic</a></li>
+                        <li class="mb-2"><a href="upload.html" class="text-light opacity-75 text-decoration-none">By
+                                PDF</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Developer
+                                API</a></li>
+                        <li class="mb-2"><a href="dashboard.html"
+                                class="text-light opacity-75 text-decoration-none">Analytics</a></li>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5 class="text-white fw-bold mb-4">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Our Story</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Terms</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-4">Stay Connected</h5>
+                    <p class="opacity-75 mb-4">Join our global network of developers and get real-time support from
+                        experts.</p>
+                    <div class="d-flex gap-3 mb-4">
+                        <a href="https://discord.com" target="_blank" class="btn btn-outline-light rounded-circle p-2"
+                            style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-discord h5 mb-0"></i>
+                        </a>
+                        <a href="https://github.com" target="_blank" class="btn btn-outline-light rounded-circle p-2"
+                            style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-github h5 mb-0"></i>
+                        </a>
+                        <a href="https://x.com" target="_blank" class="btn btn-outline-light rounded-circle p-2"
+                            style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-twitter-x h5 mb-0"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="btn btn-outline-light rounded-circle p-2"
+                            style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-linkedin h5 mb-0"></i>
+                        </a>
+                    </div>
+                    <div class="p-3 rounded-4"
+                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <p class="small mb-0 opacity-75"><i class="bi bi-patch-check-fill text-primary me-2"></i> 24/7
+                            AI-Assisted Support Available</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 border-white opacity-25">
+            <div class="text-center pt-3">
+                <p class="small opacity-50">&copy; 2026 SmartRevise AI Inc. Crafted for the modern developer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
